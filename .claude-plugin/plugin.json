@@ -4,5 +4,6 @@
   "description": "Weihnachtsnacht-Theme je Chat per /weihnacht: Kerzen, Kugeln, Girlande, Baum, Schnee, Glöckchen und Sternchen am Mauszeiger. Keine KI.",
   "author": {
     "name": "Manuela Ruppert"
-  }
+  },
+  "license": "MIT"
 }

@@ -60,3 +60,7 @@ claude plugin uninstall maestra-weihnacht
 - `vorschau.html` zeigt die gezeichnete Szene im Browser.
 
 Von Manuela Ruppert, Maestra.
+
+## Lizenz
+
+MIT, siehe `LICENSE`. Du darfst das Theme nutzen, verändern und weitergeben, solange der Name Manuela Ruppert und der Lizenztext drinbleiben. Ausgenommen sind `hooks/make-colors.*`, die unverändert aus Anthropics Skill plugin-authoring stammen.
