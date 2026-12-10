@@ -159,7 +159,7 @@ svg{--sky-a:#0b1028;--sky-b:#17173a;--sky-c:#2a1634;--snow:#ffffff;--hill-a:#dfe
 .fall-near{animation:fall 42s linear infinite}
 .drift{animation:drift 13s ease-in-out infinite alternate}
 .glowpulse{animation:glow 5s ease-in-out infinite alternate}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite alternate}.flame-in{fill:#fff6d6}.flame-out{fill:#ffb347}.wick{stroke:#2a1a12;stroke-width:2}.halo{animation:glow 2.6s ease-in-out infinite alternate}.wax-c{fill:#f4ead8}.wax-b{fill:#b3245f}.wax-g{fill:#d9b25e}.wax-sh{fill:#000;opacity:.12}.drip{fill:#fffaf0;opacity:.7}.tree-a{fill:#1f4f38}.tree-b{fill:#2c6a4a}.tree-snow{fill:#e9eef7;opacity:.9}.trunk{fill:#4a3122}@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(1.5deg)}100%{transform:scale(1.03,.95) rotate(-1deg)}}.gl,.gr,.gh{transform-box:fill-box;transform-origin:50% 100%}@media (max-aspect-ratio: 6/5){.gl{transform:translateX(150px)}.gr{transform:translateX(-150px)}.gh{transform:translateX(-110px)}}@media (max-aspect-ratio: 4/5){.gl{transform:translateX(330px) scale(.85)}.gr{transform:translateX(-330px) scale(.85)}.gh{opacity:0}}@keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite alternate}.flame-in{fill:#fff6d6}.flame-out{fill:#ffb347}.wick{stroke:#2a1a12;stroke-width:2}.halo{animation:glow 2.6s ease-in-out infinite alternate}.wax-c{fill:#f4ead8}.wax-b{fill:#b3245f}.wax-g{fill:#d9b25e}.wax-sh{fill:#000;opacity:.12}.drip{fill:#fffaf0;opacity:.7}.tree-a{fill:#1f4f38}.tree-b{fill:#2c6a4a}.tree-snow{fill:#e9eef7;opacity:.9}.trunk{fill:#4a3122}@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(1.5deg)}100%{transform:scale(1.03,.95) rotate(-1deg)}}.gl,.gr,.gh{transform-box:fill-box;transform-origin:50% 100%}@media (max-width: 1700px){.gl{transform:translateX(160px) scale(.56)}.gr{transform:translateX(110px) scale(.7)}.gh{opacity:0}.ol{transform:translateX(170px)}.or{transform:translateX(110px)}}@media (max-aspect-ratio: 6/5){.gl{transform:translateX(150px)}.gr{transform:translateX(-150px)}.gh{transform:translateX(-110px)}}@media (max-aspect-ratio: 4/5){.gl{transform:translateX(330px) scale(.85)}.gr{transform:translateX(-330px) scale(.85)}.gh{opacity:0}}@keyframes swing{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
 @keyframes twinkle{from{opacity:.25}to{opacity:1}}
 @keyframes glim{from{opacity:.45}to{opacity:1}}
 @keyframes glow{from{opacity:.55}to{opacity:.95}}
@@ -212,18 +212,22 @@ const hills =
   `<path d="M0 930C220 880 420 900 640 925C900 955 1150 890 1600 915V1000H0Z" class="h-b"/>` +
   `<path d="M0 960C300 925 520 945 800 965C1080 985 1300 940 1600 955V1000H0Z" class="h-a"/>`
 
-const ornaments =
-  // links oben
+// Kugeln links und rechts als eigene Gruppen, damit sie am Laptop in den freien Rand rücken können.
+const ornamentsLeft =
+  bauble(160, 120, 18, 'pine', 6.1, 0.8, 'silver') +
   bauble(230, 190, 28, 'berry', 6.5, 0) +
   bauble(300, 135, 22, 'gold', 7.2, 2) +
   hangStar(365, 230, 1.1, 8, 1) +
   bauble(420, 165, 19, 'rose', 5.8, 3, 'silver') +
-  // rechts oben
+  bauble(500, 120, 17, 'gold', 6.6, 1.2)
+const ornamentsRight =
+  bauble(1100, 128, 18, 'rose', 7.1, 2.2, 'silver') +
   bauble(1180, 170, 20, 'pine', 6.2, 1.5, 'silver') +
   hangStar(1240, 120, 0.9, 7.5, 3) +
   bauble(1300, 215, 30, 'gold', 6.9, 0.5) +
   bauble(1380, 150, 23, 'berry', 5.9, 2.5) +
-  bauble(500, 120, 17, 'gold', 6.6, 1.2) + bauble(1100, 128, 18, 'rose', 7.1, 2.2, 'silver') + bauble(160, 120, 18, 'pine', 6.1, 0.8, 'silver') + hangStar(1450, 205, 0.8, 7.7, 2)
+  hangStar(1450, 205, 0.8, 7.7, 2)
+const ornaments = `<g class="ol">${ornamentsLeft}</g><g class="or">${ornamentsRight}</g>`
 
 
 // Eine Kerze mit flackernder Flamme. x = Mitte, base = Fuß, h = Höhe.

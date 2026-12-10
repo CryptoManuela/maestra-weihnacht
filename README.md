@@ -1,6 +1,6 @@
 # maestra-weihnacht
 
-Ein Weihnachts-Theme für die Claude-Desktop-App (Bereich Code). Hinter deinem Chat liegt eine Weihnachtsnacht in tiefem Mitternachtsblau. Kerzen mit flackernden Flammen, Christbaumkugeln, eine Girlande mit Lichtern, ein geschmückter Baum und leiser Schneefall. Auf Wunsch klingen dazu leise Glöckchen. Keine KI, kostet kein Kontingent.
+Ein Weihnachts-Theme für die Claude-Desktop-App (Bereich Code). Hinter deinem Chat liegt eine Weihnachtsnacht in tiefem Mitternachtsblau. Kerzen mit flackernden Flammen, Christbaumkugeln, eine Girlande mit Lichtern, ein geschmückter Baum und leiser Schneefall. Dazu kommen kleine Bewohner: Eine Schneeeule gleitet über den Himmel, ein Rehpaar zieht durch den Schnee, und neben dem Baum steht ein Nikolaus mit Laterne. Goldene Sternchen folgen deinem Mauszeiger. Auf Wunsch klingen dazu leise Glöckchen. Keine KI, kostet kein Kontingent.
 
 ## Installieren
 
@@ -31,6 +31,9 @@ Nach der Installation eine neue Session starten. Das Theme gilt je Chat.
 - `/weihnacht magnific` zeigt eine Fassung nach einem Magnific-Bild, mit Schnee und Kerzenschein.
 - `/weihnacht aus` nimmt das Theme in diesem Chat wieder weg.
 - Den Klang schaltest du mit dem Lautsprecher oben in der Titelleiste der Session ein.
+- Fahr mit der Maus über den freien Himmel: Goldene Sternchen ziehen mit, ein Klick lässt einen kleinen Sternenkranz aufblühen. Kommst du der Eule nahe, weicht sie aus. Die Rehe bleiben stehen und lauschen, und der Nikolaus winkt dir zu.
+
+Eule, Rehe, Nikolaus und Sternchen brauchen eine App-Version mit bewegten Hintergründen. Ist auf dem Mac „Bewegung reduzieren“ eingeschaltet, zeigt die App nur die Szene ohne sie. Am kleinen Laptop-Fenster rücken Kerzen, Baum und Kugeln von selbst in die freien Ränder.
 
 Läuft für das Projekt schon ein Theme aus dem Plugin theme-examples, zuerst `/custom-theme off` tippen, sonst überdeckt es die Weihnachtsnacht. Themes gibt es nur im Bereich Code der Desktop-App, nicht in Cowork, Claude Projects oder im Terminal.
 
@@ -51,6 +54,7 @@ claude plugin uninstall maestra-weihnacht
 
 - `hooks/register.tsx` setzt Farben, Szene und Klang und stellt den Befehl `/weihnacht` bereit.
 - `hooks/scene.ts` ist die gezeichnete Szene, erzeugt mit `node tools/gen-scene.mjs hooks/scene.ts`.
+- `hooks/sterne.ts` ist der bewegte Teil auf der Grafikkarte: Sternchen am Mauszeiger, Schneeeule, Rehpaar und Nikolaus.
 - `hooks/scene-magnific.ts` ist die Magnific-Fassung (Vektorbild mit Schnee und Kerzenschein, Quelle in `tools/magnific/`).
 - `hooks/make-colors.*` stammt unverändert aus dem Claude-Code-Skill plugin-authoring.
 - `vorschau.html` zeigt die gezeichnete Szene im Browser.

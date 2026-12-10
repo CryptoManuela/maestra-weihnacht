@@ -207,8 +207,10 @@ export const register: Register = on => {
       return next(e)
     }
 
-    const { Svg } = $.ui.resolve(e)
+    const { Svg, Shader } = $.ui.resolve(e)
 
-    return <Svg source={hit.source} alt={hit.alt} />
+    const still = <Svg source={hit.source} alt={hit.alt} />
+    if (Shader === undefined) return still
+    return <Shader module="./sterne.ts">{still}</Shader>
   })
 }
