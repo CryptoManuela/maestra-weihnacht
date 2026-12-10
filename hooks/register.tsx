@@ -100,6 +100,24 @@ async function apply($: EngineInterface, f: Fassung) {
   }
 }
 
+// Ein Feuerwerk aus theme-examples räumt am Ende den Hintergrund leer. Danach die Weihnachtsnacht wieder setzen.
+const NACH_FEUERWERK_MS = 11000
+const MERGED = /\bmerged\b/i
+
+async function nachsetzen($: EngineInterface) {
+  const key = await chatKey($)
+  const gewaehlt = key === undefined ? undefined : await $.store.get(key)
+  if (gewaehlt !== undefined && gewaehlt !== null) {
+    await apply($, asFassung(gewaehlt))
+  }
+}
+
+function spaeterNachsetzen($: EngineInterface) {
+  $.clock.after(NACH_FEUERWERK_MS, () => {
+    nachsetzen($).catch(error => $.ui.log(`maestra-weihnacht: nachsetzen fehlgeschlagen (${String(error)})`))
+  })
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
@@ -149,6 +167,35 @@ export const register: Register = on => {
     }
     await apply($, fassung)
     return { text: `Weihnachts-Theme (${fassung}) für diesen Chat gesetzt. Es erscheint mit deiner nächsten Nachricht.` }
+  })
+
+  // Nach /fireworks: warten, bis die Show vorbei ist, dann nachsetzen.
+  on('command.run', { command: 'fireworks' }, async ($, e, next) => {
+    const answer = await next(e)
+    if (e.args.trim() === '') {
+      spaeterNachsetzen($)
+    }
+    return answer
+  })
+
+  // Das automatische Feuerwerk geht los, wenn Claude „merged“ schreibt.
+  on('session.append', { door: 'response' }, async ($, e, next) => {
+    const answer = await next(e)
+    const said = e.message.content.some(
+      block => block.type === 'text' && typeof block.text === 'string' && MERGED.test(block.text),
+    )
+    if (said) {
+      spaeterNachsetzen($)
+    }
+    return answer
+  })
+
+  // Rückfall: Mit jeder Nachricht steht die gewählte Weihnachtsnacht wieder da.
+  on('prompt.submit', async ($, e, next) => {
+    if (e.command === undefined) {
+      await nachsetzen($).catch(error => $.ui.log(`maestra-weihnacht: nachsetzen fehlgeschlagen (${String(error)})`))
+    }
+    return next(e)
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
