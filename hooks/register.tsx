@@ -73,14 +73,13 @@ async function trim($: EngineInterface) {
   }
 }
 
-// Leise Glöckchen, selten, dazu ein Hauch Kaminknistern.
+// Spieluhr: seltene, weiche Glöckchen in mittlerer Lage, ohne Grundton.
 const SOUND: ThemeSound = {
   ambience: {
     layers: [
-      { wave: 'bell', notes: ['G6', 'B6', 'D7', 'E7', 'A6'], scatter: 0.08, gain: 0.12, release: 2.5 },
-      { wave: 'crackle', drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 1800 } },
+      { wave: 'bell', notes: ['C6', 'D6', 'E6', 'G6', 'A6'], scatter: 0.06, gain: 0.09, release: 3.5 },
     ],
-    reverb: 0.4,
+    reverb: 0.5,
   },
   cues: {
     send: { layers: [{ wave: 'bell', notes: ['E6'], gain: 0.18, release: 1.2 }] },

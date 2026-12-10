@@ -1,6 +1,6 @@
 # maestra-weihnacht
 
-Ein Weihnachts-Theme für die Claude-Desktop-App (Bereich Code). Hinter deinem Chat liegt eine Weihnachtsnacht in tiefem Mitternachtsblau. Kerzen mit flackernden Flammen, Christbaumkugeln, eine Girlande mit Lichtern, ein geschmückter Baum und leiser Schneefall. Dazu kommen kleine Bewohner: Eine Schneeeule gleitet über den Himmel, ein Rehpaar zieht durch den Schnee, und neben dem Baum steht ein Nikolaus mit Laterne. Goldene Sternchen folgen deinem Mauszeiger. Auf Wunsch klingen dazu leise Glöckchen. Keine KI, kostet kein Kontingent.
+Ein Weihnachts-Theme für die Claude-Desktop-App (Bereich Code). Hinter deinem Chat liegt eine Weihnachtsnacht in tiefem Mitternachtsblau. Kerzen mit flackernden Flammen, Christbaumkugeln, eine Girlande mit Lichtern, ein geschmückter Baum und leiser Schneefall. Dazu kommen kleine Bewohner: Eine Schneeeule gleitet über den Himmel, ein Rehpaar zieht durch den Schnee, und neben dem Baum steht ein Nikolaus mit Laterne. Goldene Sternchen folgen deinem Mauszeiger. Auf Wunsch klingen dazu leise Glöckchen wie von einer Spieluhr. Keine KI, kostet kein Kontingent.
 
 ## Installieren
 
