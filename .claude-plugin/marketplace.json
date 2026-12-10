@@ -1,0 +1,5 @@
+{
+  "name": "maestra-weihnacht",
+  "owner": { "name": "Manuela Ruppert" },
+  "plugins": [{ "name": "maestra-weihnacht", "source": "./", "description": "Weihnachtsnacht-Theme für die Claude-Desktop-App, je Chat per /weihnacht." }]
+}
